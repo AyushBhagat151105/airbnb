@@ -1,0 +1,23 @@
+name: airbnb
+
+services:
+  postgres:
+    image: postgres
+    container_name: airbnb-postgres
+    environment:
+      POSTGRES_DB: airbnb
+      POSTGRES_USER: ayush
+      POSTGRES_PASSWORD: syperstrongpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - airbnb_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  airbnb_postgres_data:
