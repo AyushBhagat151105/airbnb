@@ -65,4 +65,15 @@ public class HotelServiceImpl implements HotelService {
 
         return true;
     }
+
+    @Override
+    public void activateHotelById(String id) {
+        Hotel hotel = hotelRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Hotel not found with ID: " + id));
+
+        hotel.setActive(true);
+//        TODO: Create inventory for all the rooms for this hotel
+        hotelRepository.save(hotel);
+    }
 }

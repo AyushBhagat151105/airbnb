@@ -10,4 +10,6 @@ public interface HotelService {
     HotelDto updateHotelById(String id, HotelDto hotelDto);
 
     Boolean deleteHotelById(String id);
+
+    void activateHotelById(String id);
 }
